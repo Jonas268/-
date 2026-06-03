@@ -1,0 +1,39 @@
+-- 创建菜品表（如果不存在）
+CREATE TABLE IF NOT EXISTS dishes (
+    id INT AUTO_INCREMENT PRIMARY KEY COMMENT '菜品ID',
+    name VARCHAR(100) NOT NULL COMMENT '菜品名称',
+    price DECIMAL(10, 2) NOT NULL COMMENT '菜品价格',
+    description TEXT COMMENT '菜品描述',
+    category VARCHAR(50) COMMENT '菜品分类',
+    image_url VARCHAR(255) COMMENT '菜品图片URL',
+    is_available BOOLEAN DEFAULT TRUE COMMENT '是否可用',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='菜品表';
+
+-- 插入25个测试菜品
+INSERT INTO dishes (name, price, description, category, is_available) VALUES
+('辣女巫汉堡', 25.00, '香辣牛肉汉堡，搭配秘制辣酱和新鲜生菜', '汉堡', TRUE),
+('经典芝士汉堡', 18.00, '优质牛肉饼配黄油芝士和番茄酱', '汉堡', TRUE),
+('双层培根汉堡', 28.00, '两层美式牛肉饼，脆培根，融化芝士', '汉堡', TRUE),
+('素食豆类汉堡', 15.00, '健康素食选择，由有机豆类制成', '汉堡', TRUE),
+('鸡肉汉堡', 19.00, '嫩炸鸡腿肉，配腌黄瓜和蛋黄酱', '汉堡', TRUE),
+('烤鱼堡', 22.00, '新鲜烤鱼配柠檬酱和新鲜蔬菜', '汉堡', TRUE),
+('番茄培根生菜沙拉', 16.00, '新鲜绿叶沙拉配培根、番茄和坚果', '沙拉', TRUE),
+('凯撒沙拉', 14.00, '经典凯撒沙拉配帕玛森芝士和面包丁', '沙拉', TRUE),
+('牛肉沙拉', 20.00, '嫩牛肉配混合蔬菜和特制油醋汁', '沙拉', TRUE),
+('鸡肉沙拉', 17.00, '烤鸡肉配新鲜蔬菜和轻盈芝士酱', '沙拉', TRUE),
+('薯条（小）', 6.00, '香脆黄金薯条，完美配菜', '配菜', TRUE),
+('薯条（大）', 10.00, '大份香脆黄金薯条', '配菜', TRUE),
+('洋葱圈', 8.00, '黄金炸洋葱圈，香脆可口', '配菜', TRUE),
+('鸡米花', 12.00, '6块酥脆炸鸡米花配蜂蜜芥末酱', '配菜', TRUE),
+('可乐（小）', 4.00, '冰爽可乐小杯', '饮料', TRUE),
+('可乐（大）', 6.00, '冰爽可乐大杯', '饮料', TRUE),
+('橙汁', 5.00, '鲜榨橙汁', '饮料', TRUE),
+('冰水', 2.00, '免费冰水', '饮料', TRUE),
+('咖啡', 7.00, '热咖啡或冰咖啡', '饮料', TRUE),
+('巧克力奶昔', 9.00, '浓郁巧克力奶昔', '甜品', TRUE),
+('草莓奶昔', 9.00, '新鲜草莓奶昔', '甜品', TRUE),
+('芒果冰沙', 8.00, '热带芒果冰沙', '甜品', TRUE),
+('提拉米苏', 12.00, '意大利经典提拉米苏甜品', '甜品', TRUE),
+('巧克力蛋糕', 11.00, '温暖的巧克力熔岩蛋糕', '甜品', TRUE);
